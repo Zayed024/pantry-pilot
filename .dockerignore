@@ -1,0 +1,7 @@
+.env
+.env.example
+*.md
+deploy.sh
+__pycache__
+*.pyc
+.git
