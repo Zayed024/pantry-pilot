@@ -2,6 +2,9 @@
 .env.example
 *.md
 deploy.sh
+seed_data.sql
+schema.sql
 __pycache__
 *.pyc
 .git
+.gitignore
