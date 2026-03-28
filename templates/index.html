@@ -18,7 +18,7 @@
         @keyframes spin { to { transform: rotate(360deg); } }
     </style>
 </head>
-<body class="bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50 min-h-screen font-sans">
+<body class="bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50 min-h-screen font-sans flex flex-col">
 
     <!-- Header -->
     <header class="glass sticky top-0 z-50 border-b border-white/40">
@@ -34,7 +34,7 @@
             </div>
             <nav class="flex gap-1">
                 <button onclick="showView('query')" id="nav-query" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-indigo-700 bg-indigo-100">
-                    <i data-lucide="search" class="w-3.5 h-3.5 inline -mt-0.5"></i> Ask
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 inline -mt-0.5"></i> Ask AI
                 </button>
                 <button onclick="showView('browse')" id="nav-browse" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-gray-500 hover:bg-gray-100">
                     <i data-lucide="layout-grid" class="w-3.5 h-3.5 inline -mt-0.5"></i> Browse
@@ -43,14 +43,31 @@
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 py-6">
+    <main class="max-w-5xl mx-auto px-4 py-6 flex-1">
 
         <!-- ==================== QUERY VIEW ==================== -->
         <div id="view-query">
+
+            <!-- Stats Banner -->
+            <div id="stats-banner" class="grid grid-cols-3 gap-3 mb-6">
+                <div class="glass rounded-xl border border-white/60 shadow p-4 text-center fade-in">
+                    <p id="stat-recipes" class="text-2xl font-bold text-indigo-600">--</p>
+                    <p class="text-xs text-gray-500 font-medium">Recipes</p>
+                </div>
+                <div class="glass rounded-xl border border-white/60 shadow p-4 text-center fade-in">
+                    <p id="stat-ingredients" class="text-2xl font-bold text-purple-600">--</p>
+                    <p class="text-xs text-gray-500 font-medium">Ingredients</p>
+                </div>
+                <div class="glass rounded-xl border border-white/60 shadow p-4 text-center fade-in">
+                    <p id="stat-cuisines" class="text-2xl font-bold text-emerald-600">--</p>
+                    <p class="text-xs text-gray-500 font-medium">Cuisines</p>
+                </div>
+            </div>
+
             <!-- Query Input -->
             <div class="glass rounded-2xl border border-white/60 shadow-lg p-6 mb-6">
                 <h2 class="text-xl font-bold text-gray-800 mb-1">Ask your pantry anything</h2>
-                <p class="text-sm text-gray-500 mb-4">Type a natural language question and AlloyDB AI will convert it to SQL</p>
+                <p class="text-sm text-gray-500 mb-4">Type a natural language question — Gemini + AlloyDB will convert it to SQL and fetch results</p>
 
                 <div class="flex gap-2">
                     <input type="text" id="nl-input" placeholder="e.g. Show me high protein vegetarian recipes under 30 minutes"
@@ -65,12 +82,14 @@
                 <!-- Example Queries -->
                 <div class="mt-3 flex flex-wrap gap-2">
                     <span class="text-xs text-gray-400 leading-7">Try:</span>
-                    <button onclick="setQuery('What high protein vegetarian recipes can I make in under 30 minutes?')" class="example-btn text-xs px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition">High protein veggie &lt;30 min</button>
+                    <button onclick="setQuery('Show me high protein vegetarian recipes')" class="example-btn text-xs px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition">High protein veggie</button>
                     <button onclick="setQuery('Show me the lowest calorie dinner options')" class="example-btn text-xs px-3 py-1 rounded-full bg-purple-50 text-purple-600 hover:bg-purple-100 transition">Low calorie dinners</button>
-                    <button onclick="setQuery('Which recipes use chicken and take less than 20 minutes?')" class="example-btn text-xs px-3 py-1 rounded-full bg-pink-50 text-pink-600 hover:bg-pink-100 transition">Quick chicken recipes</button>
+                    <button onclick="setQuery('Which recipes use chicken?')" class="example-btn text-xs px-3 py-1 rounded-full bg-pink-50 text-pink-600 hover:bg-pink-100 transition">Chicken recipes</button>
                     <button onclick="setQuery('Compare average calories across cuisines')" class="example-btn text-xs px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 hover:bg-emerald-100 transition">Calories by cuisine</button>
                     <button onclick="setQuery('What ingredients do I need for Pad Thai?')" class="example-btn text-xs px-3 py-1 rounded-full bg-amber-50 text-amber-600 hover:bg-amber-100 transition">Pad Thai ingredients</button>
-                    <button onclick="setQuery('Show me all vegan desserts')" class="example-btn text-xs px-3 py-1 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 transition">Vegan desserts</button>
+                    <button onclick="setQuery('Show me all vegan recipes')" class="example-btn text-xs px-3 py-1 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 transition">Vegan recipes</button>
+                    <button onclick="setQuery('What easy recipes can I make in under 20 minutes?')" class="example-btn text-xs px-3 py-1 rounded-full bg-teal-50 text-teal-600 hover:bg-teal-100 transition">Quick &amp; easy</button>
+                    <button onclick="setQuery('Which cuisine has the most vegetarian options?')" class="example-btn text-xs px-3 py-1 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 transition">Veggie cuisines</button>
                 </div>
             </div>
 
@@ -84,8 +103,9 @@
                                 <i data-lucide="database" class="w-3.5 h-3.5 text-emerald-600"></i>
                             </div>
                             <span class="text-sm font-semibold text-gray-700">Generated SQL</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 font-medium">via Gemini + AlloyDB</span>
                         </div>
-                        <button onclick="copySQL()" class="text-xs text-gray-400 hover:text-indigo-500 flex items-center gap-1 transition">
+                        <button onclick="copySQL()" id="copy-btn" class="text-xs text-gray-400 hover:text-indigo-500 flex items-center gap-1 transition">
                             <i data-lucide="copy" class="w-3 h-3"></i> Copy
                         </button>
                     </div>
@@ -110,7 +130,7 @@
             <!-- Loading -->
             <div id="loading" class="hidden text-center py-16">
                 <div class="loader mx-auto mb-3"></div>
-                <p class="text-sm text-gray-500">AlloyDB AI is generating SQL...</p>
+                <p class="text-sm text-gray-500">Gemini is generating SQL via AlloyDB...</p>
             </div>
 
             <!-- Error -->
@@ -166,6 +186,19 @@
         </div>
     </main>
 
+    <!-- Footer -->
+    <footer class="border-t border-gray-200/50 py-4 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
+            <span>PantryPilot &mdash; Gen AI Academy APAC Edition, Track 3</span>
+            <span class="flex items-center gap-1.5">
+                Powered by
+                <span class="font-semibold text-gray-500">AlloyDB</span> +
+                <span class="font-semibold text-gray-500">Gemini 3 Flash</span> +
+                <span class="font-semibold text-gray-500">Cloud Run</span>
+            </span>
+        </div>
+    </footer>
+
     <!-- Recipe Detail Modal -->
     <div id="recipe-modal" class="fixed inset-0 bg-black/50 hidden z-[100] flex items-center justify-center p-4 backdrop-blur-sm" onclick="if(event.target===this) closeModal()">
         <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl fade-in">
@@ -188,6 +221,19 @@
 
 <script>
     lucide.createIcons();
+
+    // ---- Load stats on page load ----
+    (async function loadStats() {
+        try {
+            const resp = await fetch('/api/stats');
+            const s = await resp.json();
+            document.getElementById('stat-recipes').textContent = s.total_recipes || '--';
+            document.getElementById('stat-ingredients').textContent = s.total_ingredients || '--';
+            document.getElementById('stat-cuisines').textContent = s.total_cuisines || '--';
+        } catch (e) {
+            console.log('Stats unavailable');
+        }
+    })();
 
     // ---- Navigation ----
     function showView(view) {
@@ -233,7 +279,7 @@
             // Build table
             const tableDiv = document.getElementById('results-table');
             if (data.rows.length === 0) {
-                tableDiv.innerHTML = '<p class="text-sm text-gray-400 py-4 text-center">No results found.</p>';
+                tableDiv.innerHTML = '<p class="text-sm text-gray-400 py-4 text-center">No results found for this query.</p>';
             } else {
                 let html = '<table class="w-full text-sm"><thead><tr>';
                 data.columns.forEach(col => {
@@ -268,9 +314,20 @@
     function copySQL() {
         const sql = document.getElementById('sql-display').textContent;
         navigator.clipboard.writeText(sql);
+        const btn = document.getElementById('copy-btn');
+        btn.innerHTML = '<i data-lucide="check" class="w-3 h-3"></i> Copied!';
+        btn.classList.add('text-emerald-500');
+        lucide.createIcons();
+        setTimeout(() => {
+            btn.innerHTML = '<i data-lucide="copy" class="w-3 h-3"></i> Copy';
+            btn.classList.remove('text-emerald-500');
+            lucide.createIcons();
+        }, 1500);
     }
 
     // ---- Browse ----
+    let cachedRecipes = [];
+
     async function loadRecipes() {
         const cuisine = document.getElementById('f-cuisine').value;
         const diet = document.getElementById('f-diet').value;
@@ -287,6 +344,7 @@
         try {
             const resp = await fetch('/api/recipes?' + params.toString());
             const recipes = await resp.json();
+            cachedRecipes = recipes;
 
             if (recipes.length === 0) {
                 grid.innerHTML = '<p class="col-span-full text-center text-gray-400 py-12">No recipes match your filters.</p>';
@@ -294,7 +352,7 @@
             }
 
             grid.innerHTML = recipes.map(r => `
-                <div class="glass rounded-2xl border border-white/60 shadow hover:shadow-lg transition cursor-pointer p-5 fade-in" onclick="openRecipe(${r.id}, '${escHtml(r.name)}')">
+                <div class="glass rounded-2xl border border-white/60 shadow hover:shadow-lg transition cursor-pointer p-5 fade-in" onclick="openRecipe(${r.id})">
                     <div class="flex items-start justify-between mb-3">
                         <h3 class="font-bold text-gray-800 leading-snug">${r.name}</h3>
                         <span class="tag ${diffColor(r.difficulty)}">${r.difficulty}</span>
@@ -325,46 +383,41 @@
     }
 
     // ---- Recipe Detail Modal ----
-    async function openRecipe(id, name) {
+    async function openRecipe(id) {
         const modal = document.getElementById('recipe-modal');
-        document.getElementById('modal-title').textContent = name;
+        const r = cachedRecipes.find(x => x.id === id);
+
+        document.getElementById('modal-title').textContent = r ? r.name : 'Recipe';
         document.getElementById('modal-tags').innerHTML = '';
         document.getElementById('modal-nutrition').innerHTML = '';
         document.getElementById('modal-ingredients').innerHTML = '<div class="loader"></div>';
         document.getElementById('modal-instructions').textContent = '';
         modal.classList.remove('hidden');
 
+        if (r) {
+            document.getElementById('modal-tags').innerHTML = `
+                <span class="tag bg-blue-100 text-blue-700">${r.cuisine}</span>
+                <span class="tag ${dietColor(r.diet_type)}">${r.diet_type}</span>
+                <span class="tag bg-gray-100 text-gray-600">${r.meal_type}</span>
+                <span class="tag ${diffColor(r.difficulty)}">${r.difficulty}</span>
+                <span class="tag bg-sky-100 text-sky-700">${r.prep_time + r.cook_time} min total</span>
+            `;
+            if (r.calories) {
+                document.getElementById('modal-nutrition').innerHTML = `
+                    <div class="bg-orange-50 rounded-lg py-2 text-center"><p class="text-sm font-bold text-orange-600">${Math.round(r.calories)}</p><p class="text-[10px] text-orange-400">kcal</p></div>
+                    <div class="bg-red-50 rounded-lg py-2 text-center"><p class="text-sm font-bold text-red-600">${r.protein}g</p><p class="text-[10px] text-red-400">protein</p></div>
+                    <div class="bg-amber-50 rounded-lg py-2 text-center"><p class="text-sm font-bold text-amber-600">${r.carbs}g</p><p class="text-[10px] text-amber-400">carbs</p></div>
+                    <div class="bg-purple-50 rounded-lg py-2 text-center"><p class="text-sm font-bold text-purple-600">${r.fat}g</p><p class="text-[10px] text-purple-400">fat</p></div>
+                    <div class="bg-green-50 rounded-lg py-2 text-center"><p class="text-sm font-bold text-green-600">${r.fiber}g</p><p class="text-[10px] text-green-400">fiber</p></div>
+                `;
+            }
+            document.getElementById('modal-instructions').textContent = r.instructions;
+        }
+
         try {
-            // Fetch recipe details and ingredients in parallel
-            const [recipesResp, ingredResp] = await Promise.all([
-                fetch('/api/recipes'),
-                fetch(`/api/recipes/${id}/ingredients`)
-            ]);
-            const recipes = await recipesResp.json();
+            const ingredResp = await fetch(`/api/recipes/${id}/ingredients`);
             const ingredients = await ingredResp.json();
 
-            const r = recipes.find(x => x.id === id);
-            if (r) {
-                document.getElementById('modal-tags').innerHTML = `
-                    <span class="tag bg-blue-100 text-blue-700">${r.cuisine}</span>
-                    <span class="tag ${dietColor(r.diet_type)}">${r.diet_type}</span>
-                    <span class="tag bg-gray-100 text-gray-600">${r.meal_type}</span>
-                    <span class="tag ${diffColor(r.difficulty)}">${r.difficulty}</span>
-                    <span class="tag bg-sky-100 text-sky-700">${r.prep_time + r.cook_time} min total</span>
-                `;
-                if (r.calories) {
-                    document.getElementById('modal-nutrition').innerHTML = `
-                        <div class="bg-orange-50 rounded-lg py-2 text-center"><p class="text-sm font-bold text-orange-600">${Math.round(r.calories)}</p><p class="text-[10px] text-orange-400">kcal</p></div>
-                        <div class="bg-red-50 rounded-lg py-2 text-center"><p class="text-sm font-bold text-red-600">${r.protein}g</p><p class="text-[10px] text-red-400">protein</p></div>
-                        <div class="bg-amber-50 rounded-lg py-2 text-center"><p class="text-sm font-bold text-amber-600">${r.carbs}g</p><p class="text-[10px] text-amber-400">carbs</p></div>
-                        <div class="bg-purple-50 rounded-lg py-2 text-center"><p class="text-sm font-bold text-purple-600">${r.fat}g</p><p class="text-[10px] text-purple-400">fat</p></div>
-                        <div class="bg-green-50 rounded-lg py-2 text-center"><p class="text-sm font-bold text-green-600">${r.fiber}g</p><p class="text-[10px] text-green-400">fiber</p></div>
-                    `;
-                }
-                document.getElementById('modal-instructions').textContent = r.instructions;
-            }
-
-            // Group ingredients by category
             const grouped = {};
             ingredients.forEach(ing => {
                 if (!grouped[ing.category]) grouped[ing.category] = [];
@@ -378,8 +431,7 @@
                     ingHtml += `<div class="flex justify-between text-sm py-0.5"><span class="text-gray-700">${ing.name}</span><span class="text-gray-400">${ing.quantity} ${ing.unit}</span></div>`;
                 });
             }
-            document.getElementById('modal-ingredients').innerHTML = ingHtml;
-
+            document.getElementById('modal-ingredients').innerHTML = ingHtml || '<p class="text-sm text-gray-400">No ingredients listed.</p>';
         } catch (err) {
             document.getElementById('modal-ingredients').innerHTML = `<p class="text-red-500 text-sm">${err.message}</p>`;
         }
