@@ -118,13 +118,13 @@ def nl_query():
             # Step 1: Call Gemini via AlloyDB's google_ml.predict_row to generate SQL
             predict_sql = text("""
                 SELECT google_ml.predict_row(
-                    model_id => :model,
+                    model_id => CAST(:model AS VARCHAR),
                     request_body => json_build_object(
                         'contents', json_build_array(
                             json_build_object(
                                 'role', 'user',
                                 'parts', json_build_array(
-                                    json_build_object('text', :prompt)
+                                    json_build_object('text', CAST(:prompt AS TEXT))
                                 )
                             )
                         )
